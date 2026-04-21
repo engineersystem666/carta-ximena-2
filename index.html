@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Ximena ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: radial-gradient(#1a1a1a, #000);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Georgia', serif;
+  overflow: hidden;
+}
+
+/* Partículas doradas */
+.particle {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  background: gold;
+  border-radius: 50%;
+  animation: float 6s linear infinite;
+}
+@keyframes float {
+  0% { transform: translateY(100vh); opacity: 0; }
+  50% { opacity: 1; }
+  100% { transform: translateY(-10vh); opacity: 0; }
+}
+
+/* Carta */
+.container {
+  background: #fdf5e6;
+  border: 5px double #c9a66b;
+  padding: 35px;
+  border-radius: 20px;
+  max-width: 360px;
+  text-align: center;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+}
+
+/* Botón */
+button {
+  padding: 12px 25px;
+  font-size: 18px;
+  border-radius: 25px;
+  border: none;
+  background: #7b0000;
+  color: white;
+  cursor: pointer;
+}
+
+/* Rosa y nombre */
+.rose { font-size: 80px; }
+.name {
+  font-size: 26px;
+  color: #8b0000;
+  font-weight: bold;
+}
+
+/* Texto */
+.message {
+  margin-top: 15px;
+  font-size: 18px;
+  color: #3a0000;
+  min-height: 120px;
+}
+
+/* Cursor */
+.cursor {
+  display: inline-block;
+  width: 2px;
+  background: #3a0000;
+  animation: blink 1s infinite;
+}
+@keyframes blink { 50% { opacity: 0; } }
+
+.hidden { display: none; }
+</style>
+</head>
+
+<body>
+
+<script>
+/* Partículas */
+for (let i = 0; i < 40; i++) {
+  let p = document.createElement("div");
+  p.className = "particle";
+  p.style.left = Math.random() * 100 + "vw";
+  p.style.animationDuration = (Math.random() * 5 + 3) + "s";
+  document.body.appendChild(p);
+}
+</script>
+
+<div class="container">
+  <button id="btn">Aprieta aquí</button>
+
+  <div id="content" class="hidden">
+    <div class="rose">🌹</div>
+    <div class="name">Ximena ❤️</div>
+
+    <div class="message">
+      <span id="text"></span><span class="cursor"></span>
+    </div>
+  </div>
+</div>
+
+<!-- Audios -->
+<audio id="music" loop>
+  <source src="cancion.mp3" type="audio/mpeg">
+</audio>
+
+<audio id="pluma" loop>
+  <source src="pluma.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const btn = document.getElementById('btn');
+const content = document.getElementById('content');
+const textEl = document.getElementById('text');
+
+const pluma = document.getElementById('pluma');
+const music = document.getElementById('music');
+
+const mensaje = "Desde que llegaste a mi vida, todo cambió para mejor. Iluminas mis días, llenas de calma mis pensamientos y haces que cada instante tenga sentido. Eres mi paz, mi felicidad y la razón por la que sonrío sin darme cuenta. Ximena, eres lo más bonito que me ha pasado ❤️";
+
+let i = 0;
+
+/* Click principal */
+btn.addEventListener('click', () => {
+  btn.style.display = 'none';
+  content.classList.remove('hidden');
+
+  // 🎵 Música (auto)
+  music.volume = 0.6;
+  music.currentTime = 0;
+  music.play().catch(()=>{});
+
+  // 🪶 Pluma (sin delay)
+  pluma.volume = 0.35;
+  pluma.currentTime = 0;
+  pluma.play().catch(()=>{});
+
+  escribir();
+});
+
+/* Escritura */
+function escribir() {
+  if (i < mensaje.length) {
+
+    textEl.innerHTML += mensaje.charAt(i);
+    i++;
+
+    let velocidad = 30 + Math.random() * 30;
+
+    // Pausas naturales
+    let letra = mensaje.charAt(i-1);
+    if (letra === "," || letra === ".") velocidad += 200;
+
+    setTimeout(escribir, velocidad);
+
+  } else {
+    detenerPlumaSuave();
+  }
+}
+
+/* Fade out de pluma */
+function detenerPlumaSuave() {
+  let fade = setInterval(() => {
+    if (pluma.volume > 0.05) {
+      pluma.volume -= 0.05;
+    } else {
+      clearInterval(fade);
+      pluma.pause();
+      pluma.currentTime = 0;
+      pluma.volume = 0.35;
+    }
+  }, 80);
+}
+</script>
+
+</body>
+</html>
